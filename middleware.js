@@ -11,6 +11,12 @@ export const config = {
 const ALLOWED_COUNTRIES = ['RU', 'BY', 'KZ', 'DE'];
 
 export default function middleware(request) {
+  // Public game-client endpoints must be reachable regardless of visitor country.
+  const pathname = new URL(request.url).pathname;
+  if (pathname.startsWith('/yahoostee/') || pathname.startsWith('/api/yahoostee/')) {
+    return next();
+  }
+
   // geolocation() корректно достаёт страну из заголовков Vercel
   const { country } = geolocation(request);
   const resolvedCountry =
