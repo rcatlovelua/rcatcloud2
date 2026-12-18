@@ -3,781 +3,250 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f9">
-  <title>wondayss. — Чудеса каждый день</title>
-  <meta name="description" content="Страница wondays о Minecraft, моддинге и вебе. Опубликованных проектов пока нет.">
-  <meta property="og:title" content="wondays. — Чудеса каждый день">
-  <meta property="og:description" content="Страница wondays о Minecraft, моддинге и вебе.">
+  <meta name="theme-color" content="#090d0b">
+  <meta name="description" content="wondayss — независимый разработчик. Minecraft, Lua, веб-проекты и эксперименты.">
+  <meta property="og:title" content="wondayss — developer & creator">
+  <meta property="og:description" content="Пишу код, собираю проекты и иногда ломаю то, что только что починил.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
+  <title>wondayss — developer & creator</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://cloud.wondayss.fun">
-  <link rel="preconnect" href="https://github.com">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-mono/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (() => {
-      if (!new URLSearchParams(window.location.search).has("tgnew")) return;
-      const cookieParts = ["tguser=true", "Max-Age=31536000", "Path=/", "SameSite=Lax"];
-      if (window.location.protocol === "https:") cookieParts.push("Secure");
-      document.cookie = cookieParts.join("; ");
-    })();
-    (() => {
-      if (!new URLSearchParams(window.location.search).has("maxprofile")) return;
-      const cookieParts = ["maxuser=true", "Max-Age=31536000", "Path=/", "SameSite=Lax"];
-      if (window.location.protocol === "https:") cookieParts.push("Secure");
-      document.cookie = cookieParts.join("; ");
-    })();
-    (() => {
-      if (!new URLSearchParams(window.location.search).has("s")) return;
-      const cookieParts = ["userisdangerous=true", "Max-Age=31536000", "Path=/", "SameSite=Lax"];
-      if (window.location.protocol === "https:") cookieParts.push("Secure");
-      document.cookie = cookieParts.join("; ");
+      const params = new URLSearchParams(location.search);
+      const flags = [["tgnew", "tguser"], ["maxprofile", "maxuser"], ["s", "userisdangerous"]];
+      for (const [parameter, cookie] of flags) {
+        if (!params.has(parameter)) continue;
+        const parts = [cookie + "=true", "Max-Age=31536000", "Path=/", "SameSite=Lax"];
+        if (location.protocol === "https:") parts.push("Secure");
+        document.cookie = parts.join("; ");
+      }
     })();
   </script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
+      "@type": "Person",
       "name": "wondayss",
-      "description": "wondayss larp. codex v0 claude gemini larper. copyrighted larper.",
-      "url": "https://wondayss.fun"
+      "url": "https://wondayss.fun",
+      "sameAs": ["https://github.com/rcatlovelua"]
     }
   </script>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f6f7f9;
-      --surface: #ffffff;
-      --ink: #121b2b;
-      --muted: #667085;
-      --accent: #3266e3;
-      --line: color-mix(in srgb, var(--ink) 13%, transparent);
-      --font-sans: "Geist Sans", Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --content-width: 1120px;
+      color-scheme: dark;
+      --bg: #090d0b;
+      --panel: #101713;
+      --panel-2: #141d17;
+      --text: #f0f5f0;
+      --muted: #91a096;
+      --line: rgba(210, 235, 218, .12);
+      --green: #a4f36c;
+      --green-dark: #19351d;
+      --mono: "DM Mono", ui-monospace, monospace;
+      --sans: "Manrope", system-ui, sans-serif;
+      --width: 1120px;
     }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--paper);
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
     body {
-      min-width: 320px;
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      min-width: 320px; margin: 0; color: var(--text); background: var(--bg);
+      font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; content: "";
+      background-image: linear-gradient(rgba(164,243,108,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(164,243,108,.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+    ::selection { color: var(--bg); background: var(--green); }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(9,13,11,.82); backdrop-filter: blur(18px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.06em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(164,243,108,.4); border-radius: 10px; color: var(--green); background: var(--green-dark); font: 500 .78rem var(--mono); }
+    .brand span:last-child { font-size: 1.08rem; }
+    .brand-dot { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); }
+    .nav-links a { color: var(--muted); font-size: .86rem; text-decoration: none; transition: color .18s ease; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links .nav-cta { color: var(--green); }
+    .hero { min-height: 620px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 64px; padding-block: 100px 112px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--green); font:  .76rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 16px var(--green); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 24px; font-size: clamp(3.4rem, 8vw, 7rem); font-weight: 800; letter-spacing: -.095em; line-height: .98; }
+    h1 span { color: var(--green); }
+    .intro { max-width: 570px; margin-bottom: 32px; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.16rem); line-height: 1.8; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 18px; border: 1px solid var(--line); border-radius: 9px; text-decoration: none; font-size: .88rem; font-weight: 700; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(164,243,108,.55); }
+    .btn-primary { color: #10170e; background: var(--green); border-color: var(--green); }
+    .btn-primary:hover { background: #b7ff83; }
+    .btn-secondary { background: rgba(255,255,255,.025); color: var(--text); }
+    .hero-card { position: relative; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 26px; border: 1px solid rgba(164,243,108,.2); border-radius: 18px; background: radial-gradient(ellipse at 75% 15%, rgba(164,243,108,.13), transparent 48%), var(--panel); box-shadow: 0 28px 90px rgba(0,0,0,.24); }
+    .hero-card::after { position: absolute; width: 250px; height: 250px; right: -85px; bottom: -105px; border: 1px solid rgba(164,243,108,.18); border-radius: 50%; box-shadow: 0 0 0 24px rgba(164,243,108,.025), 0 0 0 48px rgba(164,243,108,.02); content: ""; }
+    .card-top, .card-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font: .7rem var(--mono); }
+    .terminal { position: relative; z-index: 1; padding-block: 30px; font: clamp(.85rem, 1.5vw, 1rem)/2 var(--mono); }
+    .terminal .dim { color: #728078; }
+    .terminal .green { color: var(--green); }
+    .terminal .big { display: block; margin-block: 10px; color: var(--text); font: 800 clamp(2.6rem, 5vw, 4.5rem)/1 var(--sans); letter-spacing: -.09em; }
+    .section { padding-block: 82px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+    .section-kicker { margin-bottom: 9px; color: var(--green); font: .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -.075em; line-height: 1.08; }
+    .section-note { max-width: 380px; margin: 0; color: var(--muted); font-size: .9rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .project { min-height: 260px; display: flex; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 60%), var(--panel); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .project:hover { transform: translateY(-4px); border-color: rgba(164,243,108,.35); background-color: var(--panel-2); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 34px; }
+    .project-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--green); background: rgba(164,243,108,.06); font: .8rem var(--mono); }
+    .tag { color: var(--muted); font: .66rem var(--mono); }
+    .project h3 { margin-bottom: 9px; font-size: 1.18rem; font-weight: 800; letter-spacing: -.045em; }
+    .project p { flex: 1; margin-bottom: 22px; color: var(--muted); font-size: .86rem; line-height: 1.7; }
+    .project-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--green); font-size: .82rem; font-weight: 700; text-decoration: none; }
+    .project-link:hover { color: #c1ffa0; }
+    .stack { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+    .stack-copy { color: var(--muted); font-size: .92rem; }
+    .stack-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .stack-list span { padding: 10px 13px; border: 1px solid var(--line); border-radius: 8px; color: #dce8dd; background: var(--panel); font: .76rem var(--mono); }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px; border: 1px solid rgba(164,243,108,.2); border-radius: 16px; background: radial-gradient(ellipse at 90% 50%, rgba(164,243,108,.1), transparent 45%), var(--panel); }
+    .contact p { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
+    .contact h2 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); }
+    footer { border-top: 1px solid var(--line); }
+    .footer { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font: .72rem var(--mono); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer a { color: var(--text); text-decoration: none; }
+    .footer a:hover { color: var(--green); }
+    @media (max-width: 850px) {
+      .hero { min-height: auto; grid-template-columns: 1fr .8fr; gap: 30px; padding-block: 80px; }
+      .hero-card { min-height: 320px; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stack { gap: 30px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 36px, var(--width)); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .76rem; }
+      .nav-links a:first-child { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 76px 70px; }
+      h1 { font-size: clamp(3.3rem, 15vw, 5.5rem); }
+      .hero-card { min-height: 280px; }
+      .section { padding-block: 64px; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project { min-height: 230px; }
+      .stack { grid-template-columns: 1fr; gap: 20px; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 23px; }
+      .footer { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 22px; }
     }
-
-    a {
-      color: inherit;
-    }
-
-    button {
-      color: inherit;
-      font: inherit;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    ::selection {
-      background: var(--accent);
-      color: var(--surface);
-    }
-
-    .shell {
-      width: min(var(--content-width), calc(100% - 48px));
-      margin-inline: auto;
-    }
-
-    .site-header {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header-inner {
-      display: flex;
-      min-height: 82px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--ink);
-      font-size: 1.12rem;
-      font-weight: 650;
-      letter-spacing: -0.06em;
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: -0.08em;
-    }
-
-    .brand-dot {
-      color: var(--accent);
-    }
-
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: clamp(18px, 3vw, 38px);
-    }
-
-    .main-nav a {
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: color 160ms ease;
-    }
-
-    .main-nav a:hover {
-      color: var(--accent);
-    }
-
-    .main-nav .nav-github {
-      color: var(--ink);
-      font-weight: 550;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.8fr);
-      align-items: center;
-      gap: clamp(40px, 8vw, 112px);
-      padding-block: clamp(72px, 10vw, 132px) clamp(88px, 12vw, 156px);
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    .hero h1 {
-      max-width: 720px;
-      margin-bottom: 26px;
-      font-size: clamp(3.6rem, 7vw, 6.25rem);
-      font-weight: 560;
-      letter-spacing: -0.095em;
-      line-height: 0.94;
-      text-wrap: balance;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-    }
-
-    .hero-copy {
-      max-width: 630px;
-    }
-
-    .hero-lede {
-      max-width: 540px;
-      margin-bottom: 32px;
-      color: var(--muted);
-      font-size: clamp(1rem, 1.5vw, 1.15rem);
-      line-height: 1.7;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .button-primary,
-    .button-secondary {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 0 18px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 550;
-      text-decoration: none;
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
-    }
-
-    .button-primary {
-      background: var(--accent);
-      color: var(--surface);
-    }
-
-    .button-primary:hover {
-      transform: translateY(-2px);
-      background: var(--ink);
-    }
-
-    .button-secondary {
-      border-color: var(--line);
-      background: transparent;
-      color: var(--ink);
-    }
-
-    .button-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .hero-art {
-      position: relative;
-      min-height: 360px;
-      aspect-ratio: 0.9;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-      box-shadow: 0 28px 80px color-mix(in srgb, var(--ink) 10%, transparent);
-    }
-
-    .hero-art-image,
-    .hero-art-fallback {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .hero-art-image {
-      object-fit: cover;
-      object-position: center 34%;
-    }
-
-    .hero-art-fallback {
-      display: grid;
-      place-items: center;
-      background: var(--accent);
-      color: var(--surface);
-      font-family: var(--font-mono);
-      font-size: clamp(5rem, 12vw, 9rem);
-      letter-spacing: -0.13em;
-    }
-
-    .hero-art-fallback[hidden] {
-      display: none;
-    }
-
-    .section-rule {
-      border-top: 1px solid var(--line);
-    }
-
-    .projects-section {
-      padding-block: 28px 100px;
-      scroll-margin-top: 28px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 32px;
-      margin-bottom: 34px;
-    }
-
-    .section-heading .eyebrow {
-      margin-bottom: 12px;
-    }
-
-    .projects-section h2 {
-      margin-bottom: 9px;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 550;
-      letter-spacing: -0.075em;
-      line-height: 1.05;
-    }
-
-    .filter-group {
-      display: flex;
-      flex: 0 0 auto;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 4px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--surface);
-    }
-
-    .filter-button {
-      min-height: 36px;
-      padding: 0 12px;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.78rem;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-
-    .filter-button:hover {
-      color: var(--ink);
-    }
-
-    .filter-button[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--surface);
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .project-card {
-      display: flex;
-      min-width: 0;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--surface);
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px color-mix(in srgb, var(--ink) 9%, transparent);
-    }
-
-    .project-card[hidden] {
-      display: none;
-    }
-
-    .project-media {
-      position: relative;
-      height: 212px;
-      overflow: hidden;
-      background: var(--paper);
-    }
-
-    .project-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 350ms ease;
-    }
-
-    .project-card:hover .project-media img {
-      transform: scale(1.035);
-    }
-
-    .media-label {
-      position: absolute;
-      top: 13px;
-      left: 13px;
-      padding: 6px 9px;
-      border: 1px solid color-mix(in srgb, var(--surface) 78%, transparent);
-      border-radius: 5px;
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.025em;
-    }
-
-    .media-fallback {
-      display: grid;
-      width: 100%;
-      height: 100%;
-      place-items: center;
-      background: var(--paper);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 2.8rem;
-      font-weight: 500;
-      letter-spacing: -0.09em;
-    }
-
-    .media-fallback[hidden] {
-      display: none;
-    }
-
-    .project-terminal {
-      display: flex;
-      height: 100%;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-      padding: 28px;
-      background: var(--ink);
-      color: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.7;
-    }
-
-    .terminal-line {
-      color: color-mix(in srgb, var(--surface) 74%, transparent);
-    }
-
-    .terminal-command {
-      color: var(--surface);
-    }
-
-    .terminal-command span {
-      color: var(--accent);
-    }
-
-    .project-body {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      padding: 21px 20px 18px;
-    }
-
-    .project-type {
-      margin-bottom: 12px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .project-body h3 {
-      margin-bottom: 10px;
-      font-size: 1.17rem;
-      font-weight: 570;
-      letter-spacing: -0.045em;
-      line-height: 1.25;
-    }
-
-    .project-body p {
-      flex: 1;
-      margin-bottom: 22px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.65;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 0.82rem;
-      font-weight: 550;
-      text-decoration: none;
-      transition: color 160ms ease;
-    }
-
-    .project-link:hover {
-      color: var(--accent);
-    }
-
-    .project-link[aria-disabled="true"] {
-      color: var(--muted);
-      cursor: default;
-    }
-
-    .about-section {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      padding-block: 30px 40px;
-      border-top: 1px solid var(--line);
-      scroll-margin-top: 24px;
-    }
-
-    .about-copy .eyebrow {
-      margin-bottom: 10px;
-    }
-
-    .about-copy h2 {
-      margin-bottom: 8px;
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      font-weight: 550;
-      letter-spacing: -0.07em;
-    }
-
-    .about-copy p {
-      max-width: 520px;
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .copy-button {
-      display: inline-flex;
-      min-height: 46px;
-      flex: 0 0 auto;
-      align-items: center;
-      gap: 12px;
-      padding: 0 15px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-      cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      transition: border-color 160ms ease, color 160ms ease;
-    }
-
-    .copy-button:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .copy-button span:last-child {
-      color: var(--muted);
-    }
-
-    .site-footer {
-      border-top: 1px solid var(--line);
-    }
-
-    .footer-inner {
-      display: flex;
-      min-height: 78px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-    }
-
-    .footer-links a {
-      color: var(--ink);
-      text-decoration: none;
-      transition: color 160ms ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: minmax(0, 1fr) minmax(250px, 0.78fr);
-        gap: 34px;
-      }
-
-      .hero-art {
-        min-height: 300px;
-      }
-
-      .project-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .shell {
-        width: min(100% - 36px, var(--content-width));
-      }
-
-      .header-inner {
-        min-height: 70px;
-      }
-
-      .main-nav {
-        gap: 16px;
-      }
-
-      .main-nav a {
-        font-size: 0.8rem;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 38px;
-        padding-block: 68px 80px;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.85rem, 13vw, 6rem);
-      }
-
-      .hero h1 span {
-        white-space: nowrap;
-      }
-
-      .hero-art {
-        width: min(100%, 420px);
-        min-height: 0;
-        justify-self: center;
-        aspect-ratio: 1.08;
-      }
-
-      .hero-meta {
-        margin-top: 30px;
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 22px;
-      }
-
-      .projects-section {
-        padding-bottom: 76px;
-      }
-
-      .project-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .project-media {
-        height: clamp(200px, 58vw, 300px);
-      }
-
-      .about-section {
-        align-items: flex-start;
-        flex-direction: column;
-        padding-block: 26px 32px;
-      }
-
-      .footer-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        padding-block: 22px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .main-nav {
-        gap: 12px;
-      }
-
-      .hero-actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .button-primary,
-      .button-secondary {
-        width: 100%;
-      }
-
-      .filter-group {
-        width: 100%;
-      }
-
-      .filter-button {
-        flex: 1;
-        padding-inline: 8px;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="wondays — на главную">
-        <span class="brand-mark" aria-hidden="true">w/</span>
-        <span>wondayss<span class="brand-dot">.</span></span>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="wondayss — на главную">
+        <span class="brand-mark">w/</span><span>wondayss<span class="brand-dot">.</span></span>
       </a>
-      <nav class="main-nav" aria-label="Основная навигация">
-        <a class="nav-github" href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#about">Обо мне</a>
+        <a href="#contact">Контакты</a>
+        <a class="nav-cta" href="https://github.com/rcatlovelua" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="shell">
+  <main id="top" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Привет,<br><span>я wondayss.</span></h1>
-    
-        <div class="hero-actions">
-          <a class="button-primary" href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">Мой GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button-secondary" href="https://up.statuser.cloud/s/wndys" target="_blank" rel="noopener noreferrer">Статус сервисов <span aria-hidden="true">↗</span></a>
+      <div>
+        <p class="eyebrow"><span class="pulse"></span> independent developer</p>
+        <h1 id="hero-title">Делаю вещи.<br><span>Пишу код.</span></h1>
+        <p class="intro">Я wondayss — разработчик, которому нравится превращать идеи в работающие штуки. Экспериментирую с Minecraft, Lua и вебом: от небольших скриптов до собственных проектов.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-secondary" href="https://github.com/rcatlovelua" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="hero-art" aria-label="Иллюстрация из мира wondays">
-        <!-- <img class="hero-art-image" src="https://cloud.wondayss.fun/images/cute-sit-mc.webp" data-fallback-src="./wondays-world.png" alt="Персонаж wondays в Minecraft" width="640" height="889"> -->
-        <div class="hero-art-fallback" aria-hidden="true" hidden>w.</div>
+      <aside class="hero-card" aria-label="Карточка разработчика">
+        <div class="card-top"><span>WONDAYS.TERMINAL</span><span>SYS.001</span></div>
+        <div class="terminal">
+          <div class="dim">$ whoami</div>
+          <span class="big">wondayss<span style="color:var(--green)">.</span></span>
+          <div><span class="green">role</span> <span class="dim">→</span> developer</div>
+          <div><span class="green">focus</span> <span class="dim">→</span> code & experiments</div>
+          <div><span class="green">status</span> <span class="dim">→</span> building something</div>
+        </div>
+        <div class="card-bottom"><span>MADE WITH CURIOSITY</span><span>© 2026</span></div>
+      </aside>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div><p class="section-kicker">01 / selected work</p><h2 id="projects-title">Некоторые проекты.</h2></div>
+        <p class="section-note">Небольшая часть того, над чем я работаю и что выкладываю в открытый доступ.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-top"><span class="project-icon">YT</span><span class="tag">MINECRAFT / FABRIC</span></div>
+          <h3>Yahoostee</h3>
+          <p>Модификация для Minecraft. Эксперименты с интерфейсом, клиентскими функциями и обновлениями.</p>
+          <a class="project-link" href="https://github.com/rcatlovelua/Yahooste" target="_blank" rel="noopener noreferrer">Исходный код <span>↗</span></a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-icon">RC</span><span class="tag">WEB / PLATFORM</span></div>
+          <h3>Rcat Cloud</h3>
+          <p>Веб-проект и инфраструктура wondayss: страницы, сервисы и небольшие API.</p>
+          <a class="project-link" href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">Исходный код <span>↗</span></a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-icon">LAB</span><span class="tag">EXPERIMENTS</span></div>
+          <h3>Лаборатория идей</h3>
+          <p>Lua, Roblox Studio, автоматизация и другие эксперименты, которые постепенно становятся проектами.</p>
+          <a class="project-link" href="https://github.com/rcatlovelua" target="_blank" rel="noopener noreferrer">Все репозитории <span>↗</span></a>
+        </article>
       </div>
     </section>
 
-    <section id="projects" class="projects-section section-rule" aria-labelledby="projects-title">
-      <h2 id="projects-title">Проектов пока нет.</h2>
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="stack">
+        <div><p class="section-kicker">02 / about</p><h2 id="about-title">Интересно —<br>значит, попробую.</h2></div>
+        <div>
+          <p class="stack-copy">Люблю разбираться, как всё устроено, собирать собственные инструменты и доводить задумки до результата. Чаще всего меня можно найти где-то между кодом, Minecraft и очередным экспериментом.</p>
+          <div class="stack-list" aria-label="Технологии и направления">
+            <span>Java</span><span>JavaScript</span><span>Lua</span><span>HTML / CSS</span><span>Minecraft</span><span>Roblox Studio</span><span>GitHub</span><span>Web</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="contact">
+        <div><p class="section-kicker">03 / say hello</p><h2 id="contact-title">Есть идея?</h2><p>Загляни в репозитории — возможно, найдём, что собрать вместе.</p></div>
+        <a class="btn btn-primary" href="https://github.com/rcatlovelua" target="_blank" rel="noopener noreferrer">Написать через GitHub <span>↗</span></a>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>© 2026 wondayss.</span>
-      <nav class="footer-links" aria-label="Дополнительные ссылки">
+  <footer>
+    <div class="wrap footer">
+      <span>© 2026 wondayss. Сделано с любопытством.</span>
+      <nav class="footer-links" aria-label="Ссылки">
         <a href="https://up.statuser.cloud/s/wndys" target="_blank" rel="noopener noreferrer">Статус сервисов ↗</a>
-        <a href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://github.com/rcatlovelua" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </footer>
-
-  <script>
-    (() => {
-      document.querySelectorAll(".hero-art-image").forEach((image) => {
-        image.addEventListener("error", () => {
-          if (image.dataset.fallbackSrc) {
-            image.src = image.dataset.fallbackSrc;
-            delete image.dataset.fallbackSrc;
-            return;
-          }
-          const fallback = image.parentElement.querySelector("[hidden]");
-          if (fallback) fallback.hidden = false;
-          image.hidden = true;
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
