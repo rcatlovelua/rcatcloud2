@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
-  <title>wondays. — Чудеса каждый день</title>
+  <title>wondayss. — Чудеса каждый день</title>
   <meta name="description" content="Страница wondays о Minecraft, моддинге и вебе. Опубликованных проектов пока нет.">
   <meta property="og:title" content="wondays. — Чудеса каждый день">
   <meta property="og:description" content="Страница wondays о Minecraft, моддинге и вебе.">
@@ -23,14 +23,26 @@
       if (window.location.protocol === "https:") cookieParts.push("Secure");
       document.cookie = cookieParts.join("; ");
     })();
+    (() => {
+      if (!new URLSearchParams(window.location.search).has("maxprofile")) return;
+      const cookieParts = ["maxuser=true", "Max-Age=31536000", "Path=/", "SameSite=Lax"];
+      if (window.location.protocol === "https:") cookieParts.push("Secure");
+      document.cookie = cookieParts.join("; ");
+    })();
+    (() => {
+      if (!new URLSearchParams(window.location.search).has("s")) return;
+      const cookieParts = ["userisdangerous=true", "Max-Age=31536000", "Path=/", "SameSite=Lax"];
+      if (window.location.protocol === "https:") cookieParts.push("Secure");
+      document.cookie = cookieParts.join("; ");
+    })();
   </script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "wondays",
-      "description": "Страница wondays об интересах: Minecraft, моддинг и веб.",
-      "url": "https://rcatcloud2.vercel.app"
+      "name": "wondayss",
+      "description": "wondayss larp. codex v0 claude gemini larper. copyrighted larper.",
+      "url": "https://wondayss.fun"
     }
   </script>
   <style>
@@ -712,7 +724,7 @@
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="wondays — на главную">
         <span class="brand-mark" aria-hidden="true">w/</span>
-        <span>wondays<span class="brand-dot">.</span></span>
+        <span>wondayss<span class="brand-dot">.</span></span>
       </a>
       <nav class="main-nav" aria-label="Основная навигация">
         <a class="nav-github" href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -723,15 +735,15 @@
   <main id="top" class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Привет,<br><span>я wondays.</span></h1>
-        <p class="hero-lede">Мне интересны Minecraft, моддинг и веб.</p>
+        <h1 id="hero-title">Привет,<br><span>я wondayss.</span></h1>
+    
         <div class="hero-actions">
           <a class="button-primary" href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">Мой GitHub <span aria-hidden="true">↗</span></a>
           <a class="button-secondary" href="https://up.statuser.cloud/s/wndys" target="_blank" rel="noopener noreferrer">Статус сервисов <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="hero-art" aria-label="Иллюстрация из мира wondays">
-        <img class="hero-art-image" src="https://cloud.wondayss.fun/images/cute-sit-mc.webp" data-fallback-src="./wondays-world.png" alt="Персонаж wondays в Minecraft" width="640" height="889">
+        <!-- <img class="hero-art-image" src="https://cloud.wondayss.fun/images/cute-sit-mc.webp" data-fallback-src="./wondays-world.png" alt="Персонаж wondays в Minecraft" width="640" height="889"> -->
         <div class="hero-art-fallback" aria-hidden="true" hidden>w.</div>
       </div>
     </section>
@@ -743,7 +755,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <span>© 2026 wondays. Сделано с интересом.</span>
+      <span>© 2026 wondayss.</span>
       <nav class="footer-links" aria-label="Дополнительные ссылки">
         <a href="https://up.statuser.cloud/s/wndys" target="_blank" rel="noopener noreferrer">Статус сервисов ↗</a>
         <a href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
