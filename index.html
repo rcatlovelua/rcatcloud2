@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
   <title>wondays. — Чудеса каждый день</title>
-  <meta name="description" content="Личный архив wondays: моды для Minecraft, игровые миры и веб-эксперименты.">
+  <meta name="description" content="Страница wondays о Minecraft, моддинге и вебе. Опубликованных проектов пока нет.">
   <meta property="og:title" content="wondays. — Чудеса каждый день">
-  <meta property="og:description" content="Моды, игровые миры и эксперименты на стыке игр и интернета.">
+  <meta property="og:description" content="Страница wondays о Minecraft, моддинге и вебе.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "wondays",
-      "description": "Личный архив: проекты, моды и идеи.",
+      "description": "Страница wondays об интересах: Minecraft, моддинг и веб.",
       "url": "https://rcatcloud2.vercel.app"
     }
   </script>
@@ -165,27 +165,6 @@
       padding-block: clamp(72px, 10vw, 132px) clamp(88px, 12vw, 156px);
     }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 26px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.055em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-
-    .eyebrow-mark {
-      width: 8px;
-      height: 8px;
-      flex: 0 0 auto;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
     h1,
     h2,
     h3,
@@ -263,20 +242,6 @@
       color: var(--accent);
     }
 
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 42px;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .hero-meta .eyebrow-mark {
-      width: 7px;
-      height: 7px;
-    }
-
     .hero-art {
       position: relative;
       min-height: 360px;
@@ -315,33 +280,6 @@
       display: none;
     }
 
-    .art-caption {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      left: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 13px 15px;
-      border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent);
-      border-radius: 9px;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(12px);
-    }
-
-    .art-caption span:first-child {
-      font-size: 0.84rem;
-      font-weight: 550;
-    }
-
-    .art-caption span:last-child {
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-    }
-
     .section-rule {
       border-top: 1px solid var(--line);
     }
@@ -363,19 +301,12 @@
       margin-bottom: 12px;
     }
 
-    .section-heading h2 {
+    .projects-section h2 {
       margin-bottom: 9px;
       font-size: clamp(2rem, 4vw, 3rem);
       font-weight: 550;
       letter-spacing: -0.075em;
       line-height: 1.05;
-    }
-
-    .section-description {
-      max-width: 520px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
     }
 
     .filter-group {
@@ -681,10 +612,6 @@
         font-size: 0.8rem;
       }
 
-      .main-nav a:first-child {
-        display: none;
-      }
-
       .hero {
         grid-template-columns: 1fr;
         gap: 38px;
@@ -748,10 +675,6 @@
         gap: 12px;
       }
 
-      .main-nav .nav-github {
-        display: none;
-      }
-
       .hero-actions {
         align-items: stretch;
         flex-direction: column;
@@ -792,8 +715,6 @@
         <span>wondays<span class="brand-dot">.</span></span>
       </a>
       <nav class="main-nav" aria-label="Основная навигация">
-        <a href="#projects">Проекты</a>
-        <a href="#about">Автор</a>
         <a class="nav-github" href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -802,97 +723,21 @@
   <main id="top" class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Личный архив · 2026</p>
-        <h1 id="hero-title">Чудеса<br><span>каждый день.</span></h1>
-        <p class="hero-lede">Я — wondays. Собираю небольшие проекты на стыке Minecraft, моддинга и интернета: от полезных игровых модов до миров и веб-экспериментов.</p>
+        <h1 id="hero-title">Привет,<br><span>я wondays.</span></h1>
+        <p class="hero-lede">Мне интересны Minecraft, моддинг и веб.</p>
         <div class="hero-actions">
-          <a class="button-primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
+          <a class="button-primary" href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">Мой GitHub <span aria-hidden="true">↗</span></a>
           <a class="button-secondary" href="https://up.statuser.cloud/s/wndys" target="_blank" rel="noopener noreferrer">Статус сервисов <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="hero-meta"><span class="eyebrow-mark" aria-hidden="true"></span>Независимые проекты и цифровые штуки</p>
       </div>
       <div class="hero-art" aria-label="Иллюстрация из мира wondays">
         <img class="hero-art-image" src="https://cloud.wondayss.fun/images/cute-sit-mc.webp" data-fallback-src="./wondays-world.png" alt="Персонаж wondays в Minecraft" width="640" height="889">
         <div class="hero-art-fallback" aria-hidden="true" hidden>w.</div>
-        <div class="art-caption">
-          <span>Игры, код, интернет</span>
-          <span>WONDAYS / 2026</span>
-        </div>
       </div>
     </section>
 
     <section id="projects" class="projects-section section-rule" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Выборка из архива · 03 проекта</p>
-          <h2 id="projects-title">Сделано с интересом.</h2>
-          <p class="section-description">Моды, игровые миры и инфраструктура, которая помогает идеям жить в сети.</p>
-        </div>
-        <div class="filter-group" role="group" aria-label="Фильтр проектов">
-          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Все · 03</button>
-          <button class="filter-button" type="button" data-filter="mod" aria-pressed="false">Моды · 01</button>
-          <button class="filter-button" type="button" data-filter="world" aria-pressed="false">Миры · 02</button>
-        </div>
-      </div>
-
-      <div class="project-grid" aria-live="polite">
-        <article class="project-card" data-category="mod">
-          <div class="project-media">
-            <img src="https://cloud.wondayss.fun/images/yahoostee.jpg" data-fallback-src="./yahooste-preview.png" alt="Превью мода Yahooste для Minecraft" width="960" height="640" loading="lazy">
-            <span class="media-label">MINECRAFT · FABRIC</span>
-            <div class="media-fallback" aria-hidden="true" hidden>Y.</div>
-          </div>
-          <div class="project-body">
-            <span class="project-type">01 / Мод · Утилита</span>
-            <h3>Yahooste</h3>
-            <p>Клиентский мод для сохранения и быстрой вставки часто используемых фрагментов текста и команд в чат Minecraft.</p>
-            <a class="project-link" href="https://modrinth.com/mod/yahooste" target="_blank" rel="noopener noreferrer">Открыть на Modrinth <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="world">
-          <div class="project-media">
-            <img src="https://cloud.wondayss.fun/images/future_preview.webp" data-fallback-src="./broken-dream-preview.png" alt="Атмосферный мир проекта Broken Dream в Minecraft" width="960" height="640" loading="lazy">
-            <span class="media-label">MINECRAFT · АРХИВ</span>
-            <div class="media-fallback" aria-hidden="true" hidden>B.D.</div>
-          </div>
-          <div class="project-body">
-            <span class="project-type">02 / Мир · Завершён</span>
-            <h3>Broken Dream</h3>
-            <p>Концептуальный мир и архив проекта. Разработка завершена, материалы сохранены для тех, кому близка его атмосфера.</p>
-            <span class="project-link" aria-disabled="true">Сохранено в архиве <span aria-hidden="true">—</span></span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="world">
-          <div class="project-media" aria-label="Фрагмент исходного кода rcatcloud2">
-            <div class="project-terminal" aria-hidden="true">
-              <span class="terminal-line">// wondays · personal archive</span>
-              <span class="terminal-command"><span>const</span> ideas = "online";</span>
-              <span class="terminal-line">projects · assets · experiments</span>
-            </div>
-            <span class="media-label">WEB · OPEN SOURCE</span>
-          </div>
-          <div class="project-body">
-            <span class="project-type">03 / Инфраструктура · Онлайн</span>
-            <h3>rcatcloud2</h3>
-            <p>Исходный код личного сайта, веб-эксперименты и облачный узел для файлов и ассетов wondays.</p>
-            <a class="project-link" href="https://github.com/rcatlovelua/rcatcloud2" target="_blank" rel="noopener noreferrer">Исходный код на GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="about" class="about-section" aria-labelledby="about-title">
-      <div class="about-copy">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Идентификатор автора</p>
-        <h2 id="about-title">Найти меня в Telegram</h2>
-        <p>Мой Telegram ID — 210012. Скопируй его, чтобы быстро сохранить или отправить.</p>
-      </div>
-      <button class="copy-button" id="copy-id" type="button" aria-label="Скопировать Telegram ID 210012">
-        <span id="copy-label" aria-live="polite">Скопировать ID</span>
-        <span>210012</span>
-      </button>
+      <h2 id="projects-title">Проектов пока нет.</h2>
     </section>
   </main>
 
@@ -908,22 +753,7 @@
 
   <script>
     (() => {
-      const filterButtons = document.querySelectorAll("[data-filter]");
-      const projectCards = document.querySelectorAll(".project-card");
-
-      filterButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const selectedFilter = button.dataset.filter;
-          filterButtons.forEach((item) => {
-            item.setAttribute("aria-pressed", String(item === button));
-          });
-          projectCards.forEach((card) => {
-            card.hidden = selectedFilter !== "all" && card.dataset.category !== selectedFilter;
-          });
-        });
-      });
-
-      document.querySelectorAll(".project-media img, .hero-art-image").forEach((image) => {
+      document.querySelectorAll(".hero-art-image").forEach((image) => {
         image.addEventListener("error", () => {
           if (image.dataset.fallbackSrc) {
             image.src = image.dataset.fallbackSrc;
@@ -934,37 +764,6 @@
           if (fallback) fallback.hidden = false;
           image.hidden = true;
         });
-      });
-
-      const copyButton = document.getElementById("copy-id");
-      const copyLabel = document.getElementById("copy-label");
-      let copyResetTimer;
-
-      copyButton.addEventListener("click", async () => {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText("210012");
-          } else {
-            const temporaryInput = document.createElement("textarea");
-            temporaryInput.value = "210012";
-            temporaryInput.setAttribute("readonly", "");
-            temporaryInput.style.position = "fixed";
-            temporaryInput.style.opacity = "0";
-            document.body.append(temporaryInput);
-            temporaryInput.select();
-            const copied = document.execCommand("copy");
-            temporaryInput.remove();
-            if (!copied) throw new Error("Clipboard unavailable");
-          }
-          copyLabel.textContent = "Скопировано";
-        } catch {
-          copyLabel.textContent = "ID: 210012";
-        }
-
-        window.clearTimeout(copyResetTimer);
-        copyResetTimer = window.setTimeout(() => {
-          copyLabel.textContent = "Скопировать ID";
-        }, 1800);
       });
     })();
   </script>
