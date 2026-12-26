@@ -10,16 +10,8 @@ export default function handler(req, res) {
     process.env.SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  const missing = [];
-  if (!url) missing.push("SUPABASE_URL");
-  if (!key) missing.push("SUPABASE_PUBLISHABLE_KEY (or SUPABASE_ANON_KEY)");
-
-  if (missing.length) {
-    return res.status(503).json({
-      error: "Supabase environment variables are missing",
-      missing
-    });
-  }
+  if (!url) return res.status(503).json({ error: "SUPABASE_URL is missing" });
+  if (!key) return res.status(503).json({ error: "Supabase public key is missing" });
 
   return res.status(200).json({ url, key });
 }
