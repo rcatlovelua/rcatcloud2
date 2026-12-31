@@ -1,11 +1,5 @@
-import { createClient } from '@supabase/supabase-js';
 import { timingSafeEqual } from 'node:crypto';
-
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY,
-  { auth: { persistSession: false, autoRefreshToken: false } }
-);
+import { getForumClient } from './_client.js';
 
 function safeEqual(a, b) {
   const left = Buffer.from(String(a));
@@ -37,6 +31,7 @@ export default async function handler(req, res) {
   const title = typeof req.body?.title === 'string' ? req.body.title.trim() : '';
   const body = typeof req.body?.body === 'string' ? req.body.body.trim() : '';
   const category = typeof req.body?.category === 'string' ? req.body.category.trim() : 'Общее';
+  const author = typeof req.body?.author === 'string' ? req.body.author.trim() : 'wondayss';
 
   if (!title || title.length > 180) {
     return res.status(400).json({ error: 'Заголовок должен содержать от 1 до 180 символов.' });
@@ -44,14 +39,15 @@ export default async function handler(req, res) {
   if (!body || body.length > 20000) {
     return res.status(400).json({ error: 'Текст должен содержать от 1 до 20 000 символов.' });
   }
-  if (!category || category.length > 40) {
-    return res.status(400).json({ error: 'Категория должна содержать от 1 до 40 символов.' });
+  if (!category || category.length > 40 || !author || author.length > 40) {
+    return res.status(400).json({ error: 'Проверь категорию и имя автора.' });
   }
 
   try {
+    const supabase = getForumClient();
     const { data, error } = await supabase
       .from('rcatcloud_forum_posts')
-      .insert({ title, body, category, author: 'wondayss' })
+      .insert({ title, body, category, author })
       .select('id,title,body,category,author,created_at')
       .single();
 
