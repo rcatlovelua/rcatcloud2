@@ -1,10 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
-
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY,
-  { auth: { persistSession: false, autoRefreshToken: false } }
-);
+import { getForumClient } from './_client.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
@@ -18,6 +12,7 @@ export default async function handler(req, res) {
   }
 
   try {
+    const supabase = getForumClient();
     const limit = Math.min(Math.max(Number.parseInt(req.query?.limit, 10) || 30, 1), 100);
     const { data, error } = await supabase
       .from('rcatcloud_forum_posts')
