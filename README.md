@@ -4,7 +4,7 @@
 
 Wondayss — независимая площадка для веб-проектов, инструментов и экспериментов. В этом репозитории находится исходный код сайта [wondayss.fun](https://wondayss.fun), его отдельных страниц и серверных обработчиков.
 
-[Сайт](https://wondayss.fun) · [Статус сервисов](https://up.statuser.cloud/s/wndys) · [Сообщить об ошибке или предложить идею](https://github.com/rcatlovelua/rcatcloud2/issues)
+[Сайт](https://wondayss.fun) · [Форум](https://wondayss.fun/forum/) · [Статус сервисов](https://up.statuser.cloud/s/wndys) · [Сообщить об ошибке или предложить идею](https://github.com/rcatlovelua/rcatcloud2/issues)
 
 ## Что в репозитории
 

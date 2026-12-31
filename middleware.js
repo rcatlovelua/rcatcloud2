@@ -13,7 +13,7 @@ const ALLOWED_COUNTRIES = ['RU', 'BY', 'KZ', 'DE'];
 export default function middleware(request) {
   // Public game-client endpoints must be reachable regardless of visitor country.
   const pathname = new URL(request.url).pathname;
-  if (pathname.startsWith('/yahoostee/') || pathname.startsWith('/api/yahoostee/')) {
+  if (pathname.startsWith('/forum') || pathname.startsWith('/api/forum/') || pathname.startsWith('/yahoostee/') || pathname.startsWith('/api/yahoostee/')) {
     return next();
   }
 
