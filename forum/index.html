@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0b">
+  <meta name="description" content="RcatCloud Community — новости, заметки и обновления wondayss.">
+  <title>Форум — RcatCloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090d0b;--panel:#101713;--panel2:#141d17;--text:#f0f5f0;--muted:#91a096;--line:rgba(210,235,218,.12);--green:#a4f36c;--greenDark:#19351d;--mono:"DM Mono",ui-monospace,monospace;--sans:"Manrope",system-ui,sans-serif}
+    *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(164,243,108,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(164,243,108,.03) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000,transparent 85%)}
+    a{color:inherit}.wrap{width:min(980px,calc(100% - 40px));margin:auto}.top{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:#090d0bd9;backdrop-filter:blur(16px)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.06em;text-decoration:none}.brand i{font-style:normal;color:var(--green)}.back{color:var(--muted);font-size:.85rem;text-decoration:none}.back:hover{color:var(--green)}
+    .hero{padding:64px 0 34px}.eyebrow{margin:0 0 12px;color:var(--green);font: .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase}.hero h1{margin:0;font-size:clamp(2.6rem,8vw,5rem);line-height:1.04;letter-spacing:-.085em}.hero h1 span{color:var(--green)}.sub{max-width:620px;margin:17px 0 0;color:var(--muted)}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:28px 0 18px}.count{color:var(--muted);font: .75rem var(--mono)}button,.btn{border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);padding:11px 15px;font:700 .83rem var(--sans);cursor:pointer;transition:.18s}button:hover,.btn:hover{border-color:#a4f36c80;transform:translateY(-1px)}.primary{background:var(--green);border-color:var(--green);color:#10170e}.feed{display:grid;gap:12px}.post{padding:23px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#ffffff08,transparent 60%),var(--panel)}.posthead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.category{color:var(--green);font: .68rem var(--mono);text-transform:uppercase;letter-spacing:.06em}.date{color:var(--muted);font: .68rem var(--mono)}.post h2{margin:0 0 10px;font-size:1.3rem;letter-spacing:-.04em}.postbody{color:#c3cec5;white-space:pre-wrap;overflow-wrap:anywhere}.author{margin-top:17px;color:var(--muted);font: .7rem var(--mono)}
+    .empty,.error,.loading{padding:34px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.error{color:#ffaaaa}.admin{margin:28px 0 70px;padding:24px;border:1px solid #a4f36c40;border-radius:14px;background:radial-gradient(ellipse at 100% 0,#a4f36c10,transparent 45%),var(--panel)}.adminhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.admin h2{margin:0;font-size:1.1rem}.admin small{color:var(--muted);font: .68rem var(--mono)}.fields{display:grid;gap:12px}.fields input,.fields textarea,.fields select{width:100%;border:1px solid var(--line);border-radius:9px;background:#090e0b;color:var(--text);padding:13px 14px;font: .9rem var(--sans);outline:none}.fields input:focus,.fields textarea:focus,.fields select:focus{border-color:var(--green)}.fields textarea{min-height:180px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.hint{color:var(--muted);font-size:.72rem}.status{min-height:1.5em;margin:10px 0 0;color:var(--muted);font-size:.8rem}.hidden{display:none!important}footer{border-top:1px solid var(--line);color:var(--muted);font: .7rem var(--mono);padding:22px 0}
+    @media(max-width:600px){.hero{padding-top:46px}.post{padding:18px}.row{grid-template-columns:1fr}.formfoot{align-items:flex-start;flex-direction:column}.toolbar{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap nav"><a class="brand" href="/">wondayss<i>.</i></a><a class="back" href="/">← На главную</a></div></header>
+  <main class="wrap">
+    <section class="hero"><p class="eyebrow">RCATCLOUD / COMMUNITY</p><h1>Площадка для<br><span>обновлений.</span></h1><p class="sub">Новости проектов, заметки и небольшие объявления. Публикации появляются здесь сразу после отправки.</p></section>
+    <div class="toolbar"><span class="count" id="count">ЗАГРУЗКА ЛЕНТЫ…</span><button id="refresh" type="button">↻ Обновить</button></div>
+    <section class="feed" id="feed" aria-live="polite"><div class="loading">Загружаем публикации…</div></section>
+
+    <section class="admin" aria-labelledby="admin-title">
+      <div class="adminhead"><h2 id="admin-title">Панель автора</h2><small>ADMIN / PRIVATE</small></div>
+      <div id="login">
+        <div class="fields"><input id="password" type="password" autocomplete="current-password" placeholder="Пароль публикации" aria-label="Пароль публикации"></div>
+        <div class="formfoot"><span class="hint">Доступ только для автора. Пароль проверяется сервером.</span><button class="primary" id="unlock" type="button">Открыть редактор</button></div>
+      </div>
+      <form id="editor" class="hidden">
+        <div class="fields">
+          <input id="title" maxlength="180" required placeholder="Заголовок поста">
+          <div class="row"><select id="category"><option>Новости</option><option>Обновления</option><option>Разработка</option><option>Заметки</option><option>Общее</option></select><input id="author" value="wondayss" maxlength="40" aria-label="Автор" placeholder="Автор"></div>
+          <textarea id="body" maxlength="20000" required placeholder="Текст публикации…"></textarea>
+        </div>
+        <div class="formfoot"><span class="hint">До 20 000 символов. Поддерживается обычный текст.</span><button class="primary" id="publish" type="submit">Опубликовать ↗</button></div>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 WONDAYS / RCATCLOUD</div></footer>
+  <script>
+    const feed = document.querySelector('#feed');
+    const count = document.querySelector('#count');
+    const status = document.querySelector('#status');
+    const login = document.querySelector('#login');
+    const editor = document.querySelector('#editor');
+    const passwordInput = document.querySelector('#password');
+    let publishPassword = '';
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+    function formatDate(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return '';
+      return new Intl.DateTimeFormat('ru-RU',{dateStyle:'long',timeStyle:'short'}).format(date);
+    }
+    function renderPost(post) {
+      return '<article class="post"><div class="posthead"><span class="category">'+escapeHTML(post.category)+'</span><time class="date">'+escapeHTML(formatDate(post.created_at))+'</time></div><h2>'+escapeHTML(post.title)+'</h2><div class="postbody">'+escapeHTML(post.body)+'</div><div class="author">— '+escapeHTML(post.author || 'wondayss')+'</div></article>';
+    }
+    async function loadPosts() {
+      feed.innerHTML = '<div class="loading">Загружаем публикации…</div>';
+      try {
+        const response = await fetch('/api/forum/posts?limit=50',{headers:{Accept:'application/json'},cache:'no-store'});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Ошибка загрузки');
+        const posts = Array.isArray(data.posts) ? data.posts : [];
+        count.textContent = posts.length+' ПУБЛИКАЦИЙ';
+        feed.innerHTML = posts.length ? posts.map(renderPost).join('') : '<div class="empty">Пока здесь тихо. Первая публикация скоро появится ✨</div>';
+      } catch (error) {
+        count.textContent = 'ЛЕНТА НЕДОСТУПНА';
+        feed.innerHTML = '<div class="error">'+escapeHTML(error.message || 'Не удалось загрузить ленту.')+'</div>';
+      }
+    }
+    document.querySelector('#refresh').addEventListener('click',loadPosts);
+    document.querySelector('#unlock').addEventListener('click',()=>{
+      publishPassword = passwordInput.value;
+      if (!publishPassword) { status.textContent='Введи пароль.'; return; }
+      login.classList.add('hidden');
+      editor.classList.remove('hidden');
+      status.textContent='Редактор открыт. Пароль хранится только в памяти этой вкладки.';
+    });
+    editor.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const button = document.querySelector('#publish');
+      button.disabled = true;
+      status.textContent='Публикуем…';
+      try {
+        const response = await fetch('/api/forum/publish',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json','X-Forum-Password':publishPassword},
+          body:JSON.stringify({title:document.querySelector('#title').value,body:document.querySelector('#body').value,category:document.querySelector('#category').value,author:document.querySelector('#author').value})
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          if (response.status === 401) {
+            publishPassword = '';
+            editor.classList.add('hidden');
+            login.classList.remove('hidden');
+            passwordInput.value='';
+          }
+          throw new Error(data.error || 'Не удалось опубликовать.');
+        }
+        editor.reset();
+        document.querySelector('#author').value='wondayss';
+        status.textContent='Готово! Пост опубликован.';
+        await loadPosts();
+      } catch(error) {
+        status.textContent=error.message || 'Ошибка публикации.';
+      } finally {
+        button.disabled=false;
+      }
+    });
+    loadPosts();
+  </script>
+</body>
+</html>
